@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><title>RoomLight | VCD</title>
+<style>body{background:#102438;color:white;font:24px Arial;margin:25px}select{font:22px Arial;padding:5px;background:#224461;color:white}b{margin-right:40px}svg{display:block;margin-top:14px}</style>
+<b>RoomLight &nbsp; / &nbsp; Wokwi Logic Analyzer</b><select onchange="draw(+this.value)"><option value="0">GPIO16 · sensorTask</option><option value="1">stats · UART RX</option></select>
+<svg width="1350" height="405"></svg>
+<script>
+const data=[{"start": 60746, "span": 100, "mark": [60778.170438, 60798.672869], "rows": [["D0   GPIO16", 1, [60758.295181, 60778.170438, 60798.672869, 60818.672869, 60838.672869]], ["D1   GPIO17", 0, []], ["D2   UART RX", 1, []]]}, {"start": 74133, "span": 20, "mark": [74135.77576155556, 74151.447801], "rows": [["D0   GPIO16", 0, [74138.673201]], ["D1   GPIO17", 0, [74136.068964, 74151.447801]], ["D2   UART RX", 1, [74135.341756, 74135.367796, 74135.376476, 74135.385156, 74135.411196, 74135.419876, 74135.428556, 74135.437236, 74135.445916, 74135.480636, 74135.497996, 74135.506676, 74135.515356, 74135.541396, 74135.550076, 74135.558756, 74135.584796, 74135.593476, 74135.602156, 74135.610836, 74135.628196, 74135.645556, 74135.671596, 74135.680276, 74135.688956, 74135.706316, 74135.714996, 74135.723676, 74135.732356, 74135.767076]]]}];
+function draw(m){
+const svg=document.querySelector('svg'),a=data[m],start=a.start, span=a.span, x=t=>225+(t-start)*1050/span;
+let html='';
+function line(x1,y1,x2,y2,c,w=1){html+='<line x1="'+x1+'" y1="'+y1+'" x2="'+x2+'" y2="'+y2+'" stroke="'+c+'" stroke-width="'+w+'"/>'}
+function label(X,Y,t,c='#edf4ff'){html+='<text x="'+X+'" y="'+Y+'" font-size="21" fill="'+c+'">'+t+'</text>'}
+for(let i=0;i<=5;i++){let t=start+i*span/5;line(x(t),60,x(t),342,'#42607b');label(x(t)-34,372,t.toFixed(1))}
+a.rows.forEach(([key,v,edges],j)=>{let y=140+j*93;label(0,y-10,key);let p=225;
+for(let t of [...edges,start+span]){line(p,y-v*43,x(t),y-v*43,'#54dfc7',3);p=x(t);if(t<start+span)line(p,y,p,y-43,'#54dfc7',3);v=1-v}})
+a.mark.forEach((t,i)=>{line(x(t),55,x(t),340,'#ffbc66',2);label(x(t)-10,41,i?'B':'A','#ffbc66')})
+label(0,40,'50Hz.vcd');label(0,372,'t, мс');label(930,40,'Δt = '+(a.mark[1]-a.mark[0]).toFixed(6)+' мс','#ffbc66');svg.innerHTML=html}
+draw(0)</script>
