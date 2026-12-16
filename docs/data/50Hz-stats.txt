@@ -1,0 +1,6 @@
+uptime_ms=74136 heap_start=358236/395052 heap_now=362596
+hz=50 n=3684 missed=0 period_us min/avg/max=19509/19999/20503
+sensorTask watermark=2852/4096 B (69%) runtime_us=5324002
+cmdTask watermark=3116/6144 B (50%) runtime_us=48267
+displayTask watermark=2500/4096 B (61%) runtime_us=4307097
+OK stats dispatch_us=46
