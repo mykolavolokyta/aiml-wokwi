@@ -1,0 +1,9 @@
+/firmware/build/
+/firmware/sdkconfig.old
+/firmware/managed_components/
+.wokwi/
+.env
+*.vcd
+__pycache__/
+*.pyc
+*.tmp
