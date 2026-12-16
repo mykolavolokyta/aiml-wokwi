@@ -1,0 +1,286 @@
+{
+  "version": 1,
+  "author": "Mykola Volokyta",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-s3-devkitc-1",
+      "id": "esp",
+      "top": -18,
+      "left": -25,
+      "attrs": {
+        "flashSize": "8"
+      }
+    },
+    {
+      "type": "wokwi-mpu6050",
+      "id": "imu",
+      "top": 60,
+      "left": -360,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-lcd1602",
+      "id": "lcd",
+      "top": -170,
+      "left": -425,
+      "attrs": {
+        "pins": "i2c"
+      }
+    },
+    {
+      "type": "board-mfrc522",
+      "id": "rfid",
+      "top": -170,
+      "left": 235,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr",
+      "top": 245,
+      "left": -385,
+      "attrs": {
+        "lux": "50"
+      }
+    },
+    {
+      "type": "wokwi-pir-motion-sensor",
+      "id": "pir",
+      "top": 145,
+      "left": 236,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-logic-analyzer",
+      "id": "logic",
+      "top": 342,
+      "left": 218,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-led",
+      "id": "lamp",
+      "top": -146,
+      "left": 14,
+      "attrs": {
+        "color": "yellow",
+        "label": "LIGHT"
+      }
+    },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": -85,
+      "left": 106,
+      "attrs": {
+        "value": "330"
+      }
+    }
+  ],
+  "connections": [
+    [
+      "esp:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "esp:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "imu:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "imu:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "imu:SDA",
+      "esp:8",
+      "green",
+      []
+    ],
+    [
+      "imu:SCL",
+      "esp:9",
+      "blue",
+      []
+    ],
+    [
+      "imu:AD0",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "lcd:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd:SDA",
+      "esp:8",
+      "green",
+      []
+    ],
+    [
+      "lcd:SCL",
+      "esp:9",
+      "blue",
+      []
+    ],
+    [
+      "ldr:VCC",
+      "esp:3V3.1",
+      "red",
+      []
+    ],
+    [
+      "ldr:GND",
+      "esp:GND.1",
+      "black",
+      []
+    ],
+    [
+      "ldr:AO",
+      "esp:4",
+      "orange",
+      []
+    ],
+    [
+      "pir:VCC",
+      "esp:5V",
+      "red",
+      []
+    ],
+    [
+      "pir:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "pir:OUT",
+      "esp:5",
+      "green",
+      []
+    ],
+    [
+      "rfid:3.3V",
+      "esp:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "rfid:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "rfid:RST",
+      "esp:3V3.2",
+      "red",
+      []
+    ],
+    [
+      "rfid:SDA",
+      "esp:10",
+      "purple",
+      []
+    ],
+    [
+      "rfid:MOSI",
+      "esp:11",
+      "blue",
+      []
+    ],
+    [
+      "rfid:SCK",
+      "esp:12",
+      "yellow",
+      []
+    ],
+    [
+      "rfid:MISO",
+      "esp:13",
+      "green",
+      []
+    ],
+    [
+      "lamp:C",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "r1:2",
+      "esp:6",
+      "orange",
+      []
+    ],
+    [
+      "logic:GND",
+      "esp:GND.2",
+      "black",
+      []
+    ],
+    [
+      "logic:D0",
+      "esp:16",
+      "blue",
+      []
+    ],
+    [
+      "logic:D1",
+      "esp:17",
+      "purple",
+      []
+    ],
+    [
+      "logic:D2",
+      "esp:RX",
+      "gray",
+      []
+    ],
+    [
+      "logic:D3",
+      "esp:6",
+      "orange",
+      []
+    ],
+    [
+      "logic:D4",
+      "esp:5",
+      "green",
+      []
+    ],
+    [
+      "lamp:A",
+      "r1:1",
+      "orange",
+      []
+    ]
+  ],
+  "serialMonitor": {
+    "display": "always",
+    "newline": "lf",
+    "convertEol": true
+  }
+}
